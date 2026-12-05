@@ -16,8 +16,8 @@ for(const file of ['hero-preferences-data.js','hero-gift-ranking.js']){
 const {heroes,items,commonFavorite,bondGains}=window.DFCHHeroPreferences;
 const {evaluate}=window.DFCHGiftRanking;
 
-test('all 23 official six-star heroes and 32 gifts have known base values',()=>{
-  assert.equal(heroes.length,31);assert.equal(items.length,46);
+test('all 31 official six-star heroes and 47 gifts have known base values',()=>{
+  assert.equal(heroes.length,31);assert.equal(items.length,47);
   for(const gift of items)assert.equal(Number.isFinite(bondGains.baseValues[gift.id]),true);
 });
 test('each individual gift produces a complete, sorted ranking in both artifact states',()=>{
@@ -48,11 +48,11 @@ test('statue increase uses the same floor-after-product formula as gift cards',(
     }
   }
 });
-test('the seven truly universal gifts share first rank for every six-star hero',()=>{
-  for(const id of commonFavorite){
+test('eight base gifts rank Mithrun as neutral and thirty other heroes as liked',()=>{
+  for(const id of window.DFCHHeroPreferences.baseFavorite){
     const result=evaluate(id,heroes,bondGains,false);
     assert.equal(result.rows.length,heroes.length);
-    assert.ok(result.rows.every(row=>row.rank===1&&row.kind==='favorite'));
+    assert.equal(result.winners.length,30);assert.ok(result.rows.filter(row=>row.hero.index!==80).every(row=>row.rank===1&&row.kind==='favorite'&&row.gain===60));const mithrun=result.rows.find(row=>row.hero.index===80);assert.equal(mithrun.rank,2);assert.equal(mithrun.kind,'normal');assert.equal(mithrun.gain,40);const enhanced=evaluate(id,heroes,bondGains,true);assert.equal(enhanced.best,90);assert.equal(enhanced.rows.find(row=>row.hero.index===80).gain,60);
   }
 });
 test('personal preference filters candidates without ever overwriting official weights',()=>{
