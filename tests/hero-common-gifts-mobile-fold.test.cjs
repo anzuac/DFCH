@@ -21,8 +21,8 @@ test('on small screens, both gift sections default closed and independently togg
  const end=view.indexOf('const panel=',start);
  assert.ok(start>0&&end>start,'gift folding functions found');
  const root=element('div');
- const data={commonFavorite:[1,2,3,4,5,6,7],collabGiftIds:[11,12,13,14,15,16,17,18,19,20,21,22]};
- const titles={zh_tw:{baseHeading:'基礎共同喜愛・7 種',collabHeading:'迷宮飯聯動禮物・12 種'}};
+ const data={commonFavorite:[],baseFavorite:[1,2,3,4,5,6,7,8],collabGiftIds:[11,12,13,14,15,16,17,18,19,20,21,22]};
+ const titles={zh_tw:{baseHeading:'基礎共同喜愛・8 種（米斯倫除外）',collabHeading:'迷宮飯聯動禮物・12 種'}};
  const create=node=>node;
  const make=new Function('node','chips','data','$','preferenceCopy','lang',view.slice(start,end)+'return {renderCommonGifts,commonGiftExpanded};');
  const api=make(element,ids=>{const list=element('ul');list.ids=ids;return list;},data,id=>id==='heroCommonGifts'?root:null,titles,'zh_tw');
@@ -30,7 +30,7 @@ test('on small screens, both gift sections default closed and independently togg
  assert.equal(root.children.length,3);
  const base=root.children[0],collab=root.children[2];
  assert.deepEqual([base.children[1].attrs['aria-expanded'],collab.children[1].attrs['aria-expanded']],['false','false']);
- assert.equal(base.children[2].children[0].ids.length,7);
+ assert.equal(base.children[2].children[0].ids.length,8);
  assert.equal(collab.children[2].children[0].ids.length,12);
  assert.equal(base.children[1].attrs['aria-controls'],base.children[2].id);
  base.children[1].click();
@@ -56,6 +56,6 @@ test('both published page variants load the refreshed styles and fold script',()
  for(const file of ['index.html','heroes.html']){
   const html=fs.readFileSync(path.join(root,file),'utf8');
   assert.match(html,/styles\.css\?v=2\.4\.13/);
-  assert.match(html,/hero-preferences-view\.js\?v=2\.9\.6/);
+  assert.match(html,/hero-preferences-view\.js\?v=2\.9\.7/);
  }
 });
