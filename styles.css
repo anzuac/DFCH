@@ -1202,15 +1202,42 @@ input,select{border-color:#9fbccc35!important;border-radius:9px!important;backgr
 
 .hero-language{max-width:260px;margin:0 0 18px}.hero-language select{width:100%}
 
-/* Source details stay beside the identity when the card has room. */
+/* B2 hero cards: portrait and identity first, proof at the top right,
+   compact acquisition metadata beneath. Keep gift rows untouched. */
 .hero-preference-card{container-type:inline-size}
-.hero-card-header{flex-wrap:wrap}
-.hero-identity{flex:1 1 110px}
-.hero-acquisition{flex:0 1 145px;margin:0 0 0 auto;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#0d1b2780;min-width:0;overflow-wrap:anywhere}
-.hero-acquisition>div+div{margin-top:9px}
-.hero-acquisition dt{font-size:11px;color:var(--muted);margin-bottom:3px}
-.hero-acquisition dd{margin:0;font-size:13px;line-height:1.5}
-@container(max-width:450px){.hero-acquisition{flex:1 1 100%;margin:0;display:flex;gap:16px}.hero-acquisition>div{min-width:0}.hero-acquisition>div+div{margin-top:0}}
+.hero-card-header{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"portrait identity proof" "metadata metadata metadata";
+  align-items:center;gap:10px 14px;margin-bottom:12px;min-width:0;
+}
+.hero-card-header>.sixstar-avatar-trigger{grid-area:portrait;justify-self:start}
+.hero-card-header>.hero-identity{grid-area:identity;min-width:0}
+.hero-card-header>.hero-proof{grid-area:proof;align-self:start;justify-self:end;min-width:0;max-width:132px}
+.hero-card-header>.hero-acquisition{grid-area:metadata}
+.hero-acquisition{
+  display:flex;align-items:flex-start;flex-wrap:wrap;gap:4px 12px;
+  margin:0;padding:7px 9px;border:1px solid var(--line);border-radius:8px;
+  background:#0d1b2780;min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+.hero-acquisition>div{display:flex;align-items:baseline;gap:4px;min-width:0;max-width:100%}
+.hero-acquisition dt{flex:none;font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.hero-acquisition dt::after{content:':'}
+.hero-acquisition dd{margin:0;min-width:0;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.hero-proof{margin:0;padding:0;overflow-wrap:anywhere}
+.hero-proof dt{font-size:11px;line-height:1.45;color:var(--muted);margin:0 0 4px}
+.hero-proof dd{margin:0;font-size:12px;line-height:1.4}
+@container(max-width:400px){
+  .hero-card-header{
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"portrait identity" "portrait proof" "metadata metadata";
+    gap:5px 10px;
+  }
+  .hero-card-header>.hero-identity{align-self:end}
+  .hero-card-header>.hero-proof{justify-self:start;align-self:start;max-width:100%}
+  .hero-proof .hero-proof-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px}
+  .hero-proof dt{margin:0}
+  .hero-acquisition{margin-top:5px;gap:4px 9px}
+}
 
 /* Multi-pool labels remain one compact row until the visitor expands details. */
 .hero-acquisition .hero-pool-row dd{min-width:0}
@@ -1225,10 +1252,10 @@ input,select{border-color:#9fbccc35!important;border-radius:9px!important;backgr
 }
 .hero-acquisition .hero-pool-details[open] .hero-pool-summary::after{transform:rotate(180deg)}
 .hero-acquisition .hero-pool-summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:3px}
-.hero-acquisition .hero-pool-short{font-weight:650;white-space:nowrap}
+.hero-acquisition .hero-pool-short{font-weight:650;white-space:normal;overflow-wrap:anywhere;min-width:0}
 .hero-acquisition .hero-pool-expand-label{font-size:11px;opacity:.85}
 .hero-acquisition .hero-pool-full-list{
-  margin:7px 0 0;padding-left:16px;font-size:12px;line-height:1.55;overflow-wrap:anywhere;
+  margin:5px 0 0;padding-left:16px;font-size:inherit;line-height:1.55;overflow-wrap:anywhere;
 }
 .hero-acquisition .hero-pool-full-list li+li{margin-top:5px}
 
@@ -1336,8 +1363,9 @@ html[data-guide-theme="green"] .heroes-standalone {
 .heroes-standalone .gift-group h4{font-size:calc(16px * var(--guide-font-multiplier,1))}
 .heroes-standalone .gift-list li,.heroes-standalone .gift-shortcut{font-size:calc(13px * var(--guide-font-multiplier,1))}
 .heroes-standalone .gift-bond-gain{font-size:calc(13px * var(--guide-font-multiplier,1))}
-.heroes-standalone .hero-acquisition dt{font-size:calc(11px * var(--guide-font-multiplier,1))}
-.heroes-standalone .hero-acquisition dd{font-size:calc(13px * var(--guide-font-multiplier,1))}
+.heroes-standalone .hero-acquisition :is(dt,dd),.heroes-standalone .hero-proof dd{font-size:calc(12px * var(--guide-font-multiplier,1))}
+.heroes-standalone .hero-proof dt{font-size:calc(11px * var(--guide-font-multiplier,1))}
+.heroes-standalone .hero-acquisition .hero-pool-expand-label{font-size:calc(11px * var(--guide-font-multiplier,1))}
 .heroes-standalone .gift-location-card h3{font-size:calc(18px * var(--guide-font-multiplier,1))}
 .heroes-standalone .gift-location-card h4,.heroes-standalone .gift-location-unlisted{font-size:calc(13px * var(--guide-font-multiplier,1))}
 .heroes-standalone .gift-location-maps{font-size:calc(14px * var(--guide-font-multiplier,1))}
@@ -1784,39 +1812,35 @@ html[data-guide-theme="green"] .heroes-standalone {
 
 
 /* Proof of Bond: independent per-version eligibility sourced from the player chart. */
-.hero-acquisition .hero-proof-row{
-  padding-top:9px;border-top:1px solid var(--line-strong,var(--line));
-}
-.hero-acquisition .hero-proof-state{
+.hero-proof .hero-proof-row{min-width:0}
+.hero-proof .hero-proof-state{
   display:inline-flex;align-items:center;gap:6px;
-  padding:4px 8px;border-radius:8px;border:1px solid;
-  font-weight:700;line-height:1.4;white-space:normal;
+  padding:3px 6px;border-radius:7px;border:1px solid;
+  max-width:100%;font-weight:700;line-height:1.4;white-space:normal;overflow-wrap:anywhere;
 }
-.hero-acquisition .hero-proof-symbol{
+.hero-proof .hero-proof-symbol{
   font-size:1.15em;font-weight:900;line-height:1;
 }
-.hero-acquisition .hero-proof-yes{
+.hero-proof .hero-proof-yes{
   color:#baf2c9;background:#1c492e;border-color:#70b990;
 }
-.hero-acquisition .hero-proof-no{
+.hero-proof .hero-proof-no{
   color:#d7dae0;background:#354048;border-color:#6f8189;
 }
-html[data-guide-theme="light"] .hero-acquisition .hero-proof-yes{
+html[data-guide-theme="light"] .hero-proof .hero-proof-yes{
   color:#155d3b;background:#e0f5e5;border-color:#499468;
 }
-html[data-guide-theme="light"] .hero-acquisition .hero-proof-no{
+html[data-guide-theme="light"] .hero-proof .hero-proof-no{
   color:#465964;background:#e9f0f3;border-color:#91a8b1;
 }
-html[data-guide-theme="blue"] .hero-acquisition .hero-proof-yes{
+html[data-guide-theme="blue"] .hero-proof .hero-proof-yes{
   color:#b5ebfc;background:#1a485e;border-color:#73b7dc;
 }
-html[data-guide-theme="green"] .hero-acquisition .hero-proof-yes{
+html[data-guide-theme="green"] .hero-proof .hero-proof-yes{
   color:#d2f1c8;background:#27503b;border-color:#a1cf9d;
 }
-html[data-guide-color-vision]:not([data-guide-color-vision="normal"]) .hero-acquisition .hero-proof-state{
+html[data-guide-color-vision]:not([data-guide-color-vision="normal"]) .hero-proof .hero-proof-state{
   border-width:2px;text-decoration:none;
   outline:1px solid currentColor;outline-offset:1px;
 }
-@container(max-width:450px){
-  .hero-acquisition .hero-proof-row{border-top:0;border-left:1px solid var(--line);padding:0 0 0 10px}
-}
+

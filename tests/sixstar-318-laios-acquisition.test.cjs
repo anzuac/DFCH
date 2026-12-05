@@ -29,6 +29,6 @@ test('The browser view translates limited collaboration gift and preserves exist
   for(const html of ['heroes.html','index.html']){
     const content=fs.readFileSync(path.join(root,html),'utf8');
     assert.match(content,/hero-preferences-data\.js\?v=3\.18\.9/);
-    assert.match(content,/hero-preferences-view\.js\?v=2\.9\.5/);
+    assert.match(content,/hero-preferences-view\.js\?v=2\.9\.8/);
   }
 });

@@ -89,8 +89,9 @@
     value.append(node('span',eligible?'♥':ineligible?'×':'?','hero-proof-symbol'),node('span',eligible?labels.proofYes:ineligible?labels.proofNo:copy.pending));
     if(eligible||ineligible)value.title=eligible?labels.proofYesHint:labels.proofNoHint;
     row.append(node('dt',labels.proof),value);
-    block.append(row);
-    return block;
+    // Keep proof eligibility separate from the compact acquisition metadata.
+    const proof=node('dl',null,'hero-proof');proof.append(row);
+    return {metadata:block,proof};
   }
   /* Public notes remain visible in the four supported languages. */
   const guideCopy={
@@ -581,8 +582,8 @@
       trigger.setAttribute('aria-label',h.name+' · '+text);
       trigger.append(portrait,node('span',text,'sixstar-avatar-trigger-label'));
       trigger.addEventListener('click',()=>window.DFCHSixstarAbilityModal?.open({heroKey:h.key,lang,heroName:h.name,heroTitle:h.title}));
-      header.append(trigger,identity);
-      const acquisition=acquisitionInfo(h);if(acquisition)header.append(acquisition);card.append(header);
+      const {metadata,proof}=acquisitionInfo(h);
+      header.append(trigger,identity,proof,metadata);card.append(header);
       if(h.fallback)card.append(node('p',t(15),'unit-note'));
       const loved=node('section',null,'gift-group loved');loved.append(node('h4',t(12)),h.loved.length?chips(h.loved,'loved'):node('p',t(19)));card.append(loved);
       const favorite=node('section',null,'gift-group favorite'),isCollab=collabHeroIds.has(h.index),shared=isCollab?baseShared:nativeCommon;

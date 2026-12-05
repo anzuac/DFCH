@@ -55,7 +55,7 @@ test('desktop stays expanded and only mobile gets clickable group headings',()=>
 test('both published page variants load the refreshed styles and fold script',()=>{
  for(const file of ['index.html','heroes.html']){
   const html=fs.readFileSync(path.join(root,file),'utf8');
-  assert.match(html,/styles\.css\?v=2\.4\.13/);
-  assert.match(html,/hero-preferences-view\.js\?v=2\.9\.7/);
+  assert.match(html,/styles\.css\?v=2\.4\.14/);
+  assert.match(html,/hero-preferences-view\.js\?v=2\.9\.8/);
  }
 });
