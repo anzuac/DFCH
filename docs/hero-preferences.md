@@ -90,3 +90,12 @@
 - 上方共用禮物區改為同一容器：先列全部 31 位英靈共通的基礎 7 種，接著以水平分隔線
   分出聯動 12 種，並用小字標示「聯動 12 種禮物對本家 23 位英靈皆為喜愛；
   迷宮飯 8 位依角色個別喜好判定」。不再重複設置第二個聯動列表。
+
+
+## 3.19.0 羈絆道具更新（2026-12-05）
+
+- 來源：APK 3.19.0（Build 2050）`assets/bin/Data/datapack.unity3d` / `sharedassets1.assets` / `UniqueSoldierInheritanceStatusTable`，offset `0x4757b90`、6412 bytes、62 筆，SHA-256 `b3d088a4f99b9ebf521afb6951f281aca3934c0aea7e275e5c79d415eb21e27c`。
+- 新增 `305000027 / i_gingerbread_cookie` 妖精的薑餅，基礎羈絆值 40，commonPreference=2，exceptionNormalUniqueIndices=[80]，seasonType=2。繁中、日文、英文、韓文採原始語言表；其他語言保留空白。
+- 舊 7 種基礎禮物也改為相同例外：米斯倫（80）一般，其餘 30 位喜愛。基礎 8 種／聯動 12 種分開顯示；全 31 位共同喜愛為 0 種，本家 23 位共同喜愛為 20 種。聯動 12 種原始例外不變。
+- 圖鑑 31 位、47 種道具。羈絆計算：米斯倫 40／60（無／有結緣雕像），其餘 30 位 60／90。此更新僅針對羈絆道具；英靈名單、能力及取得方式保留既有來源。薑餅的遠征來源尚未確認，不填入推測資料。
+- 新增資料的原始欄位、雜湊及例外名單見 `data/hero-preferences.json` 的 `baseGiftPreferenceSource`、`baseGiftExceptionNormal`。圖片尚未擷取，介面沿用缺圖時保留名稱的既有行為。
