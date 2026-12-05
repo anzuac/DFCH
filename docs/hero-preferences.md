@@ -98,4 +98,4 @@
 - 新增 `305000027 / i_gingerbread_cookie` 妖精的薑餅，基礎羈絆值 40，commonPreference=2，exceptionNormalUniqueIndices=[80]，seasonType=2。繁中、日文、英文、韓文採原始語言表；其他語言保留空白。
 - 舊 7 種基礎禮物也改為相同例外：米斯倫（80）一般，其餘 30 位喜愛。基礎 8 種／聯動 12 種分開顯示；全 31 位共同喜愛為 0 種，本家 23 位共同喜愛為 20 種。聯動 12 種原始例外不變。
 - 圖鑑 31 位、47 種道具。羈絆計算：米斯倫 40／60（無／有結緣雕像），其餘 30 位 60／90。此更新僅針對羈絆道具；英靈名單、能力及取得方式保留既有來源。薑餅的遠征來源尚未確認，不填入推測資料。
-- 新增資料的原始欄位、雜湊及例外名單見 `data/hero-preferences.json` 的 `baseGiftPreferenceSource`、`baseGiftExceptionNormal`。圖片尚未擷取，介面沿用缺圖時保留名稱的既有行為。
+- 新增資料的原始欄位、雜湊及例外名單見 `data/hero-preferences.json` 的 `baseGiftPreferenceSource`、`baseGiftExceptionNormal`。圖片已從同版 APK 的 `datapack.unity3d` 擷取：`icon-i_gingerbread_cookie`（Sprite pathID 2118），依原始 Sprite 圖集座標及網格還原 256×256 RGBA，再縮至 96×96 透明 WebP（`assets/gifts/305000027.webp`）。
