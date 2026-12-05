@@ -20,10 +20,10 @@ const expectedLiked={
   305001038:[72,74],
   305001039:[70,71,72,73,74,75]
 };
-test('native 23 shared gifts are distinct from globally shared 7',()=>{
+test('native 23 shared gifts and base gift exceptions',()=>{
   assert.equal(data.heroes.length,31);
-  assert.deepEqual(data.commonFavorite,[305000020,305000021,305000022,305000023,305000024,305000025,305000026]);
-  assert.equal(data.nativeCommonFavorite.length,19);
+  assert.deepEqual(data.commonFavorite,[]);assert.deepEqual(data.baseFavorite,[305000020,305000021,305000022,305000023,305000024,305000025,305000026,305000027]);
+  assert.equal(data.nativeCommonFavorite.length,20);
   assert.equal(data.collabGiftIds.length,12);
   assert.equal(data.collabGiftPreferenceSource.pathId,77043);
   for(const h of data.heroes.filter(h=>!collabIds.includes(h.index)))
@@ -53,13 +53,13 @@ test('the single shared gift panel has a divider, and individual collaboration p
   const view=fs.readFileSync(path.join(root,'hero-preferences-view.js'),'utf8');
   assert.doesNotMatch(view,/hero-collab-gifts|renderCollabGifts|collabGiftList/);
   assert.match(view,/hero-common-divider/);
-  assert.match(view,/chips\(data\.commonFavorite\)/);
-  assert.match(view,/chips\(data\.collabGiftIds\|\|\[\]\)/);
+  assert.match(view,/commonGiftGroup\('base',copy\.baseHeading,data\.baseFavorite\|\|data\.commonFavorite\)/);
+  assert.match(view,/commonGiftGroup\('collab',copy\.collabHeading,data\.collabGiftIds\|\|\[\]\)/);
   assert.match(view,/h\.favorite\.filter\(id=>!shared\.has\(id\)\)/);
   const mithrun=data.heroes.find(h=>h.index===80);
   assert.ok(mithrun);
   assert.deepEqual(mithrun.loved,[]);
-  assert.deepEqual(mithrun.favorite,data.commonFavorite);
+  assert.deepEqual(mithrun.favorite,[]);
   assert.doesNotMatch(view,/mithrunNote/);
   const untranslated=data.items.find(x=>x.id===305001039);
   assert.equal(untranslated.translations.zh_tw,'銜尾蛇鍋');
@@ -68,6 +68,6 @@ test('the single shared gift panel has a divider, and individual collaboration p
   for(const p of ['index.html','heroes.html']){
     const html=fs.readFileSync(path.join(root,p),'utf8');
     assert.match(html,/id="heroCommonGifts"/);
-    assert.match(html,/hero-preferences-view\.js\?v=2\.9\.6/);
+    assert.match(html,/hero-preferences-view\.js\?v=2\.9\.7/);
   }
 });
