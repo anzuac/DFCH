@@ -5,10 +5,10 @@ const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const ctx={window:{}};vm.runInNewContext(read('training/engine.js'),ctx);vm.runInNewContext(read('training/presets.js'),ctx);
 const E=ctx.window.DFCHTrainingEngine,heroes=ctx.window.DFCHTrainingPresets;
-test('23 distinct six-star templates with complete raw 11-status levels',()=>{
- assert.equal(heroes.length,23);
- assert.equal(new Set(heroes.map(x=>x.id)).size,23);
- assert.equal(new Set(heroes.map(x=>x.key)).size,23);
+test('31 distinct six-star templates with complete raw 11-status levels',()=>{
+ assert.equal(heroes.length,31);
+ assert.equal(new Set(heroes.map(x=>x.id)).size,31);
+ assert.equal(new Set(heroes.map(x=>x.key)).size,31);
  for(const h of heroes){assert.equal(h.levels.length,11,h.key);assert.equal(typeof h.name,'string');assert.ok(h.levels.every(v=>Number.isFinite(v)&&v>=0&&v<=99.9));}
  assert.equal(heroes.find(x=>x.key==='freya').id,59);
  assert.equal(heroes.find(x=>x.key==='freya').levels[1],88);
@@ -36,7 +36,7 @@ test('Developer root has exactly nine tabs, an isolated iframe, and resize mappi
  assert.match(index,/data-tab="training">⑨ 英靈養成/);
  assert.match(index,/id="tab-training"/);
  assert.match(index,/id="trainingEmbeddedFrame"/);
- assert.match(index,/src="\.\/training\/index\.html"/);
+ assert.match(index,/src="\.\/training\/index\.html\?v=1\.1\.0"/);
  assert.match(read('bond30-embed.js'),/'dfch-training-height':'trainingEmbeddedFrame'/);
  const page=read('training/index.html'),app=read('training/app.js');
  for(const value of ['preset','custom','X1','X10','MAX','RANK','availableSp','rankCap','statusList'])
@@ -60,4 +60,35 @@ test('Official-style progress uses one grade at a time with inherited previous c
  assert.match(css,/@keyframes dfch-gold-sparkle/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.ok(!page.includes('L/119.9*100'));
+});
+
+test('3.19.0 preset data matches all 31 official raw rows and eight collaboration IDs',()=>{
+ const source=JSON.parse(read('docs/evidence/training-presets-319.json'));
+ assert.equal(source.rowsValidated,76);
+ assert.equal(source.heroes.length,31);
+ for(const raw of source.heroes){
+  const hero=heroes.find(h=>h.id===raw.id);
+  assert.equal(hero.key,raw.key);
+  assert.equal(JSON.stringify(hero.levels),JSON.stringify(raw.levels));
+  assert.equal(JSON.stringify(hero.ignored),JSON.stringify(raw.levels.flatMap((v,i)=>v===0?[i]:[])));
+ }
+ const ids=[70,71,72,73,74,75,80,81];
+ assert.equal(heroes.slice(23).map(h=>h.id).join(','),ids.join(','));
+ for(const hero of heroes.slice(23)){
+  assert.ok(fs.statSync(path.join(root,'assets/heroes',hero.key+'.webp')).size>0);
+  for(let i=0;i<11;i++){
+   if(hero.ignored.includes(i))continue;
+   const initial=hero.levels[i];
+   for(const cap of Object.keys(E.CAPS))for(const mode of ['X1','X10','MAX','RANK']){
+    const r=E.simulate(initial,initial,10,1000,mode,cap);
+    assert.ok(Number.isFinite(r.total)&&r.total<=Math.fround(E.CAPS[cap]));
+    assert.ok(r.cost>=0&&Number.isFinite(r.cost));
+   }
+  }
+ }
+ const app=read('training/app.js');
+ assert.match(app,/PRESETS\.length!==31/);
+ assert.match(app,/optgroup label="迷宮飯聯動（8 位）"/);
+ assert.match(app,/SKEY='dfch-developer-training-v1'/);
+ assert.match(app,/recordKey=\(\)=>state\.source==='custom'\?'custom':'hero-'\+hero\(\)\.id/);
 });

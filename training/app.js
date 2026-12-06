@@ -1,7 +1,7 @@
 (() => {
  'use strict';
  const E=window.DFCHTrainingEngine,PRESETS=window.DFCHTrainingPresets;
- if(!E||!Array.isArray(PRESETS)||PRESETS.length!==23){document.body.textContent='英靈養成資料載入失敗';return;}
+ if(!E||!Array.isArray(PRESETS)||PRESETS.length!==31){document.body.textContent='英靈養成資料載入失敗';return;}
  const $=id=>document.getElementById(id),SKEY='dfch-developer-training-v1';
  const modes=['X1','X10','MAX','RANK'];
  const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -79,7 +79,9 @@
   const name=E.NAMES[index],rank=E.RANKS[E.rankOf(result.total)];
   notice(name+' 已消耗 '+result.cost+' SP，目前評級 '+rank+'。');render();
  }
- $('heroChoice').innerHTML=PRESETS.map(p=>'<option value="'+p.id+'">'+esc(p.name+'・'+p.title)+'</option>').join('');
+ const collabIds=new Set([70,71,72,73,74,75,80,81]);
+ const options=heroes=>heroes.map(p=>'<option value="'+p.id+'">'+esc(p.name+'・'+p.title)+'</option>').join('');
+ $('heroChoice').innerHTML='<optgroup label="本家六星英靈（23 位）">'+options(PRESETS.filter(p=>!collabIds.has(p.id)))+'</optgroup><optgroup label="迷宮飯聯動（8 位）">'+options(PRESETS.filter(p=>collabIds.has(p.id)))+'</optgroup>';
  document.querySelectorAll('input[name="source"]').forEach(x=>x.addEventListener('change',()=>{state.source=x.value;notice('');render()}));
  $('heroChoice').addEventListener('change',e=>{state.heroId=Number(e.target.value);notice('');render()});
  $('customName').addEventListener('change',e=>{getRecord().label=e.target.value.slice(0,32)||'自訂英靈';render()});

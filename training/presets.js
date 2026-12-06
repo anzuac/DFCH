@@ -1,5 +1,6 @@
-/* Verified 23 six-star UniquePlayerParamTable templates from APK 3.16.1.
- * Names and variants: existing DFCH 23-hero zh-TW guide. Developer tool only.
+/* All 31 six-star initialStatusLevels verified against APK 3.19.0 UniquePlayerParamTable.
+ * Native 23 presets unchanged from 3.16.1. Added eight six-star Delicious in Dungeon heroes.
+ * Names and titles from DFCH hero guide; ignored indices follow the existing zero-initial-level convention.
  */
 window.DFCHTrainingPresets=Object.freeze([
  {
@@ -477,5 +478,175 @@ window.DFCHTrainingPresets=Object.freeze([
   "ignored": [
    4
   ]
+ },
+ {
+  "id": 70,
+  "name": "萊歐斯",
+  "title": "勇往開拓未知的魔物愛",
+  "key": "laios",
+  "levels": [
+   72.5,
+   65,
+   45,
+   8.5,
+   0,
+   63,
+   22,
+   38,
+   55,
+   15,
+   50
+  ],
+  "ignored": [
+   4
+  ]
+ },
+ {
+  "id": 71,
+  "name": "瑪露希爾",
+  "title": "鑽研魔法的精靈才女",
+  "key": "marcille",
+  "levels": [
+   60,
+   83,
+   38,
+   75.199997,
+   70,
+   55,
+   50,
+   25,
+   45,
+   12.5,
+   10
+  ],
+  "ignored": []
+ },
+ {
+  "id": 72,
+  "name": "奇爾查克",
+  "title": "踏實的超毒舌開鎖師",
+  "key": "chilchack",
+  "levels": [
+   55,
+   72,
+   65,
+   60,
+   0,
+   65,
+   8,
+   21,
+   52,
+   20,
+   10
+  ],
+  "ignored": [
+   4
+  ]
+ },
+ {
+  "id": 73,
+  "name": "先西",
+  "title": "可靠的魔物料理掌廚",
+  "key": "senshi",
+  "levels": [
+   75,
+   70,
+   27.799999,
+   5.2,
+   20,
+   60,
+   80,
+   52,
+   65,
+   12,
+   10
+  ],
+  "ignored": []
+ },
+ {
+  "id": 74,
+  "name": "莞苞",
+  "title": "自由自在的獸人",
+  "key": "izutsumi",
+  "levels": [
+   60,
+   80,
+   68,
+   50,
+   0,
+   72,
+   13,
+   32,
+   58,
+   12,
+   10
+  ],
+  "ignored": [
+   4
+  ]
+ },
+ {
+  "id": 75,
+  "name": "法琳",
+  "title": "心地善良的純真靈魂",
+  "key": "falin",
+  "levels": [
+   70,
+   72,
+   40,
+   65,
+   60,
+   32,
+   0,
+   35,
+   60,
+   15,
+   10
+  ],
+  "ignored": [
+   6
+  ]
+ },
+ {
+  "id": 80,
+  "name": "米斯倫",
+  "title": "制壓的金絲雀小隊隊長",
+  "key": "mithrun",
+  "levels": [
+   70,
+   80,
+   60,
+   62,
+   0,
+   70,
+   10,
+   33,
+   50,
+   10.1,
+   10
+  ],
+  "ignored": [
+   4
+  ]
+ },
+ {
+  "id": 81,
+  "name": "希斯路",
+  "title": "統治迷宮的瘋狂魔法師",
+  "key": "thistle",
+  "levels": [
+   58,
+   82,
+   45,
+   67.5,
+   40,
+   62,
+   15,
+   24,
+   40,
+   10.1,
+   10
+  ],
+  "ignored": []
  }
 ]);
