@@ -1,0 +1,7 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const root=path.resolve(__dirname,'..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
+function load(paths){const ctx={window:{}};for(const p of paths)vm.runInNewContext(read(p),ctx);return ctx.window;}
+function check(w,recruit){const D=w.DFCH_DATA;const ids=new Set([...Object.values(D.poolRows).flat().map(x=>x[0]),...Object.values(D.heroes).flatMap(x=>x.fixed||[]),...(recruit?Object.values(w.DFCHRecruitConfig.sixFixed).flat():[])]);for(const id of ids){assert.ok(D.displayNames[id],'Missing display name '+id);assert.doesNotMatch(D.displayNames[id],/^能力 \d+$/);}assert.equal(D.displayNames[303000806],'委託的達人 II');return ids.size;}
+test('all recruit and Bond30 pool and fixed skills have names',()=>{assert.equal(check(load(['Bond30/js/data.js','Recruit/config.js','Recruit/collab-318-core.js','Recruit/collab-318-adapter.js']),true),275);assert.equal(check(load(['Bond30/js/data.js','Recruit/collab-318-core.js','Bond30/js/collab-318.js']),false),211);});
+test('rank II name and four public language labels load before rendering',()=>{const w=load(['public-official-labels.js']);const label=w.DFCHOfficialLabels['委託的達人 II'];for(const lang of ['zh_tw','ja','en','ko'])assert.ok(label[lang]?.endsWith(' II'));assert.match(read('Recruit/index.html'),/Bond30\/js\/data\.js\?v=3\.19\.1/);assert.match(read('Bond30/index.html'),/js\/data\.js\?v=3\.19\.1/);});

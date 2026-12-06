@@ -139,7 +139,7 @@ for(const relativePath of recruitFiles){
   if(relativePath==='Recruit/index.html'){
     content=content.replace('<head>',`<head>
 <script src="../display-settings.js?v=3.0.0"></script>
-<script src="../public-official-labels.js?v=1.0.0" defer></script>
+<script src="../public-official-labels.js?v=1.0.1" defer></script>
 <script src="../recruit-public-translations.js?v=1.0.0" defer></script>
 <script src="../recruit-public-i18n.js?v=1.0.0" defer></script>
 <link rel="stylesheet" href="../public-nav.css?v=3.0.0">
@@ -211,7 +211,7 @@ const diamondPage=[
   '<meta name="description" content="非官方鑽石及獎勵輪盤抽取模擬器">',
   '<title>鑽石抽取模擬器｜DFCH</title>',
   '<script src="../display-settings.js?v=3.0.0"></script>',
-  '<script src="../public-official-labels.js?v=1.0.0" defer></script>',
+  '<script src="../public-official-labels.js?v=1.0.1" defer></script>',
   '<script src="../public-tool-i18n.js?v=1.0.1" defer></script>',
   '<link rel="stylesheet" href="../styles.css?v=2.4.1">',
   '<link rel="stylesheet" href="../public-nav.css?v=3.0.0">',
